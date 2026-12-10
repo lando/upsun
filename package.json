@@ -63,7 +63,7 @@
     "@lando/redis": "^1.3.0",
     "@lando/memcached": "^1.4.2",
     "@lando/mongo": "^1.4.0",
-    "@lando/solr": "^1.4.1",
+    "@lando/solr": "^1.6.0",
     "@lando/elasticsearch": "^1.5.0",
     "@lando/varnish": "^1.3.2"
   },
