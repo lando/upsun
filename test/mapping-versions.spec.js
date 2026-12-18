@@ -16,7 +16,7 @@ describe('mapping versions', () => {
     const resolved = resolveVersion('php', '8.4', []);
     resolved.version.should.equal('8.4');
     resolved.warning.code.should.equal('plugin-outdated');
-    resolveVersion('php', '9.1', []).version.should.equal('8.5');
+    resolveVersion('php', '9.1', []).version.should.equal('8.6');
   });
 
   it('selects the numeric maximum from an unsorted installed version list', () => {
@@ -71,7 +71,7 @@ describe('mapping versions', () => {
   });
 
   it('does not warn when needed plugins include the newest frozen entries', () => {
-    const versions = {php: ['8.3', '8.5'], node: ['26']};
+    const versions = {php: ['8.3', '8.6'], node: ['26']};
 
     const warnings = getVersionTableStatus([], ['php', 'node'], versions);
 
@@ -136,6 +136,7 @@ describe('mapping versions', () => {
   }
 
   it('resolves exact and semantically exact versions without warnings', () => {
+    resolveVersion('php', '8.6').should.eql({version: '8.6'});
     resolveVersion('php', '8.4').should.eql({version: '8.4'});
     resolveVersion('postgres', '10.6').should.eql({version: '10.6.0'});
     resolveVersion('elasticsearch', '8.4').should.eql({version: '8.4.x'});
@@ -145,16 +146,16 @@ describe('mapping versions', () => {
   });
 
   it('selects the nearest lower minor in the requested major', () => {
-    const resolved = resolveVersion('php', '8.6');
-    resolved.version.should.equal('8.5');
+    const resolved = resolveVersion('php', '8.7');
+    resolved.version.should.equal('8.6');
     resolved.warning.code.should.equal('version-fallback');
-    resolved.warning.data.should.eql({landoType: 'php', wanted: '8.6', resolved: '8.5'});
+    resolved.warning.data.should.eql({landoType: 'php', wanted: '8.7', resolved: '8.6'});
     resolveVersion('redis', '8.1').version.should.equal('8.0');
   });
 
   it('selects the newest supported version when the major is unavailable', () => {
     const resolved = resolveVersion('php', '9.1');
-    resolved.version.should.equal('8.5');
+    resolved.version.should.equal('8.6');
     resolved.warning.code.should.equal('version-unsupported');
   });
 
@@ -164,6 +165,7 @@ describe('mapping versions', () => {
       'memcached', 'mongo', 'solr', 'elasticsearch', 'varnish',
     ]);
     VERSION_TABLES.go.should.include('1.22');
+    VERSION_TABLES.php[0].should.equal('8.6');
     VERSION_TABLES.php.should.include('5.3');
   });
 

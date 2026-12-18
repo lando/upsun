@@ -1,4 +1,5 @@
 ## {{ UNRELEASED_VERSION }} - [{{ UNRELEASED_DATE }}]({{ UNRELEASED_LINK }})
+* Added PHP 8.6 to the bundled version fallback list and raised the `@lando/php` floor to 1.13.0.
 
 ## v1.0.0-rc.0 - [December 12, 2026](https://github.com/lando/upsun/releases/tag/v1.0.0-rc.0)
 * Changed per-directory tooling routing to use core's recipe `toolingRoutes` contract where available, so Landofile tooling always wins without `lando --clear`; older cores keep the cached router.
