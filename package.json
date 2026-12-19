@@ -1,7 +1,7 @@
 {
   "name": "@lando/upsun",
   "description": "Lando plugin for Upsun (Flex and Fixed): run your Upsun project locally with Lando.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Mike Pirog @pirog",
   "license": "MIT",
   "repository": "lando/upsun",
