@@ -1,4 +1,5 @@
 ## {{ UNRELEASED_VERSION }} - [{{ UNRELEASED_DATE }}]({{ UNRELEASED_LINK }})
+* Raised the `@lando/redis` peerDependency to `^1.4.0` for Redis 8.4/8.6 support.
 
 ## v1.0.0 - [December 18, 2026](https://github.com/lando/upsun/releases/tag/v1.0.0)
 * Added PHP 8.6 to the bundled version fallback list and raised the `@lando/php` floor to 1.13.0.
